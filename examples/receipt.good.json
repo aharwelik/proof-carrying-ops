@@ -1,0 +1,24 @@
+{
+  "spec_version": "1.0",
+  "operation": "add OAuth callback handler",
+  "domain": "code",
+  "identity": ["src/auth/oauth.py::handle_callback"],
+  "blast_radius": {
+    "scope": "module",
+    "severity": "medium",
+    "count": 3,
+    "factors": ["touches auth", "adds one route"]
+  },
+  "rollback": {
+    "reversible": true,
+    "plan": ["git revert 9f1c2ab", "redeploy previous image tag"],
+    "method": "git"
+  },
+  "verification": {
+    "passed": true,
+    "checks": [
+      {"name": "unit tests", "result": "pass", "evidence": "12 passed in 0.4s"},
+      {"name": "type check", "result": "pass", "evidence": "0 errors"}
+    ]
+  }
+}

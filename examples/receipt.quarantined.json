@@ -1,0 +1,23 @@
+{
+  "spec_version": "1.0",
+  "operation": "bulk rename across service",
+  "domain": "code",
+  "identity": ["unknown"],
+  "blast_radius": {
+    "scope": "global",
+    "severity": "high",
+    "count": 211,
+    "factors": ["touches 211 files"]
+  },
+  "rollback": {
+    "reversible": false,
+    "plan": [],
+    "method": "none"
+  },
+  "verification": {
+    "passed": false,
+    "checks": [
+      {"name": "unit tests", "result": "fail", "evidence": "3 failed"}
+    ]
+  }
+}
